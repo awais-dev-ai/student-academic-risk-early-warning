@@ -1,0 +1,7 @@
+# Keep line endings consistent across machines
+* text=auto eol=lf
+
+# Data and figures are binary/large-ish
+*.csv text eol=lf
+*.png binary
+*.ipynb text eol=lf
