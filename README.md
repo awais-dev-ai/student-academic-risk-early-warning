@@ -1,7 +1,5 @@
 # Early-Warning System for Student Academic Risk
 
-**Repository:** <https://github.com/awais-dev-ai/student-academic-risk-early-warning>
-
 A classifier flags students who are at risk of failing a Mathematics course, using only
 information that is available early in the semester. It is intended as an early-warning
 signal for support staff, not as a final judgement about a student.
