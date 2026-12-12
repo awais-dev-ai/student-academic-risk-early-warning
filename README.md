@@ -1,7 +1,6 @@
 # Early-Warning System for Student Academic Risk
 
-Individual final minor assignment for **Programming for Artificial Intelligence (PFAI)**,
-Faculty of Computing & Numerical Sciences, CUSIT — Fall 2026.
+**Repository:** <https://github.com/awais-dev-ai/student-academic-risk-early-warning>
 
 A classifier flags students who are at risk of failing a Mathematics course, using only
 information that is available early in the semester. It is intended as an early-warning
@@ -42,13 +41,27 @@ the at-risk class, plus 5-fold cross-validation and a confusion matrix.
 
 ## Results
 
-_To be filled in after the evaluation step (section 3 of the notebook). The final metrics,
-model choice and recommendations are committed together with the report._
+Metrics on the 20% held-out test set (79 students, 26 of them at risk):
+
+| Model | Accuracy | Precision (at risk) | Recall (at risk) | F1 (at risk) |
+|---|---|---|---|---|
+| **Decision Tree (selected)** | 0.861 | 0.759 | 0.846 | 0.800 |
+| Logistic Regression | 0.810 | 0.690 | 0.769 | 0.727 |
+
+The Decision Tree is selected because it detects more at-risk students (22 of 26 instead of
+20 of 26) with a higher F1. Accuracy alone would not justify the choice — the 0.05 difference
+is small — and the tree trades precision (7 of 29 alerts are false alarms) for recall, which is
+the right trade-off for a screening tool. 5-fold cross-validation confirms that both models
+generalise similarly (CV F1 0.754 vs 0.761), so the choice rests on recall and on the fact that
+the tree's rules can be shown to an advisor. See
+[`reports/results_summary.md`](reports/results_summary.md) and section 3–4 of the notebook.
 
 ## Repository structure
 
 ```
 .
+├── .gitattributes
+├── .gitignore
 ├── data/
 │   ├── raw/student-mat.csv      # original UCI file, semicolon separated
 │   └── README.md                # source, citation, licence, column glossary
@@ -60,7 +73,7 @@ model choice and recommendations are committed together with the report._
 │   └── git_history.txt          # commit history
 ├── scripts/
 │   ├── download_data.py         # re-download the dataset from UCI
-│   └── verify_notebook.py       # execute the notebook headless, export HTML
+│   └── verify_notebook.py       # execute the notebook headless
 ├── requirements.txt
 └── README.md
 ```
