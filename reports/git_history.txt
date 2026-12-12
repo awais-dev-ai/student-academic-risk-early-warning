@@ -1,0 +1,13 @@
+
+Early-Warning System for Student Academic Risk - Git commit history
+Repository: https://github.com/awais-dev-ai/student-academic-risk-early-warning
+Branch: main
+
+$ git log --oneline --graph --decorate --all
+
+* 4990329 (HEAD -> main) docs: add results summary, recommendations and limitations
+* 1c919b9 feat: evaluate models with metrics, cross-validation and confusion matrix
+* 4bb2480 feat: implement Decision Tree and Logistic Regression pipelines
+* 64ac31b feat: load, clean and select early-warning features
+* 92bb5d2 data: add UCI student performance dataset with source and licence notes
+* 0c35f22 chore: scaffold project structure, gitignore, requirements and scripts
